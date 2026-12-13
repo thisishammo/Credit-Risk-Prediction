@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credit default screen</title>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: "Segoe UI", sans-serif; margin: 0; background: #f4f6f8; color: #1c2833; }
+    main { max-width: 760px; margin: 32px auto; padding: 0 16px 48px; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+    p.lead { color: #4a5968; margin-top: 0; }
+    form, .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    label { display: flex; flex-direction: column; font-size: 0.85rem; gap: 4px; }
+    input, select { font: inherit; padding: 8px 10px; border: 1px solid #c5ced6; border-radius: 8px; }
+    .full { grid-column: 1 / -1; }
+    button { margin-top: 16px; background: #1f4e79; color: white; border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; cursor: pointer; }
+    .result { margin-top: 16px; }
+    .approve { border-left: 6px solid #1e7f4f; }
+    .reprice_or_decline { border-left: 6px solid #a33b32; }
+    .error { border-left: 6px solid #a33b32; }
+    .muted { color: #5c6b7a; font-size: 0.9rem; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Loan default screen</h1>
+    <p class="lead">Score a new application before money goes out. A flag means reprice or decline, not an automatic write-off of a customer.</p>
+    <form id="score-form">
+      <div class="grid">
+        <label>Loan type
+          <input name="loan_type" value="Type_1" required>
+        </label>
+        <label>New or repeat
+          <select name="New_versus_Repeat">
+            <option>Repeat Loan</option>
+            <option>New Loan</option>
+          </select>
+        </label>
+        <label>Amount disbursed (KES)
+          <input name="Total_Amount" type="number" min="1" step="0.01" value="5000" required>
+        </label>
+        <label>Amount to repay (KES)
+          <input name="Total_Amount_to_Repay" type="number" min="0" step="0.01" value="5200" required>
+        </label>
+        <label>Disbursement date
+          <input name="disbursement_date" type="date" value="2024-11-01" required>
+        </label>
+        <label>Due date (optional)
+          <input name="due_date" type="date" value="2024-11-08">
+        </label>
+        <label>Duration (days)
+          <input name="duration" type="number" min="1" step="1" value="7" required>
+        </label>
+        <label>Customer id (optional)
+          <input name="customer_id" type="number" step="1" placeholder="leave blank if new">
+        </label>
+        <label>Lenders on the loan
+          <input name="n_lenders" type="number" min="1" step="1" value="1">
+        </label>
+        <label>Country
+          <input name="country_id" value="Kenya">
+        </label>
+      </div>
+      <button type="submit">Score application</button>
+    </form>
+    <section id="result" class="card result" hidden></section>
+  </main>
+  <script>
+    const form = document.getElementById("score-form");
+    const result = document.getElementById("result");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (!data.customer_id) delete data.customer_id;
+      if (!data.due_date) delete data.due_date;
+      result.hidden = false;
+      result.className = "card result";
+      result.textContent = "Scoring...";
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data),
+        });
+        const body = await response.json();
+        if (!response.ok) {
+          result.classList.add("error");
+          result.textContent = body.error || "Request failed.";
+          return;
+        }
+        result.classList.add(body.decision);
+        const pct = (body.default_probability * 100).toFixed(1);
+        const cut = (body.threshold * 100).toFixed(1);
+        result.innerHTML = `<strong>${body.decision.replaceAll("_", " ")}</strong>`
+          + `<p>Default probability ${pct}% versus a threshold of ${cut}%.</p>`
+          + `<p>${body.guidance}</p>`
+          + `<p class="muted">Model ${body.model}. History: ${body.history_status}.</p>`;
+      } catch (err) {
+        result.classList.add("error");
+        result.textContent = "Could not reach the scoring service.";
+      }
+    });
+  </script>
+</body>
+</html>

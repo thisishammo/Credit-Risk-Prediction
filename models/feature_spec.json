@@ -1,0 +1,69 @@
+{
+  "numeric_features": [
+    "log_amount",
+    "interest_amount",
+    "repayment_ratio",
+    "duration",
+    "loan_month",
+    "loan_dow",
+    "n_lenders",
+    "prior_loan_count",
+    "prior_default_rate",
+    "prior_avg_amount",
+    "prior_avg_duration",
+    "days_since_prev_loan",
+    "inflation",
+    "exchange_rate",
+    "real_interest_rate",
+    "deposit_interest_rate",
+    "lending_interest_rate",
+    "unemployment"
+  ],
+  "categorical_features": [
+    "loan_type",
+    "New_versus_Repeat",
+    "duration_bin"
+  ],
+  "cap_columns": [
+    "log_amount",
+    "interest_amount",
+    "prior_avg_amount",
+    "prior_avg_duration",
+    "days_since_prev_loan"
+  ],
+  "loan_types": [
+    "Type_1",
+    "Type_10",
+    "Type_11",
+    "Type_12",
+    "Type_15",
+    "Type_16",
+    "Type_18",
+    "Type_2",
+    "Type_21",
+    "Type_4",
+    "Type_5",
+    "Type_6",
+    "Type_9"
+  ],
+  "countries": [
+    "Kenya"
+  ],
+  "column_transformer": {
+    "numeric": "median impute, then standardise",
+    "categorical": "most-frequent impute, then one-hot with min_frequency 30 and unknown categories ignored",
+    "before_columns": "cap log amount, interest, prior averages and days since previous loan at the training 99th percentile"
+  },
+  "split": {
+    "development_end_exclusive": "2022-10-28",
+    "development_loans": 53017,
+    "test_loans": 13552,
+    "development_default_rate": 0.013259897768640248,
+    "test_default_rate": 0.02833530106257379,
+    "scheme": "chronological holdout; stratified 3-fold CV inside development"
+  },
+  "model_name": "xgboost_tuned",
+  "threshold": 0.5582943558692932,
+  "positive_class": "default (target = 1)",
+  "decision_rule": "Flag the application when default_probability >= threshold. The threshold maximises F2 on a stratified calibration slice so missed defaults count more than false alarms."
+}

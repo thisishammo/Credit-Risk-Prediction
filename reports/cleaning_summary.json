@@ -1,0 +1,144 @@
+{
+  "cleaning": {
+    "rows": 68654,
+    "columns": 16,
+    "customers": 6517,
+    "loans": 66569,
+    "lenders": 4,
+    "countries": [
+      "Kenya"
+    ],
+    "exact_duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "cofunded_loans": 2085,
+    "rows_belonging_to_cofunded_loans": 4170,
+    "loans_with_conflicting_target": 2,
+    "loans_with_conflicting_new_repeat_flag": 135,
+    "invalid_dates": 0,
+    "duration_date_mismatches": 0,
+    "missing_by_column": {
+      "ID": 0,
+      "customer_id": 0,
+      "country_id": 0,
+      "tbl_loan_id": 0,
+      "lender_id": 0,
+      "loan_type": 0,
+      "Total_Amount": 0,
+      "Total_Amount_to_Repay": 0,
+      "disbursement_date": 0,
+      "due_date": 0,
+      "duration": 0,
+      "New_versus_Repeat": 0,
+      "Amount_Funded_By_Lender": 0,
+      "Lender_portion_Funded": 0,
+      "Lender_portion_to_be_repaid": 0,
+      "target": 0
+    },
+    "date_columns_stored_as_text": [
+      "disbursement_date",
+      "due_date"
+    ],
+    "row_default_rate": 0.0183237684621435,
+    "loan_default_rate": 0.01632892187054034,
+    "loan_defaults": 1087,
+    "loan_rows_after_collapse": 66569,
+    "duration_above_ceiling": 6,
+    "duration_ceiling_days": 365,
+    "amount_outlier_screen": {
+      "q1": 2257.0,
+      "q3": 11117.0,
+      "upper_fence": 24407.0,
+      "n_above_fence": 6604,
+      "p99": 103033.27999999921,
+      "max": 20000000.0
+    },
+    "duration_outlier_screen": {
+      "q1": 7.0,
+      "q3": 7.0,
+      "upper_fence": 7.0,
+      "n_above_fence": 2728,
+      "p99": 30.0,
+      "max": 1096.0
+    },
+    "zero_repay_rows": 4,
+    "repay_below_principal_rows": 63,
+    "treatment": {
+      "duplicates": "No exact duplicate rows. Co-funded loans collapsed to one row per tbl_loan_id; n_lenders retained.",
+      "conflicting_target": "If lender rows disagree, the loan is labelled default (max). This happened on 2 loans.",
+      "outliers": "No rows deleted for extreme amounts. Total_Amount is log-transformed and money-like features are capped at the training-fold 99th percentile inside the pipeline. Duration above 365 days is clipped by a fixed product rule.",
+      "missing_loans": "The loan extract has no missing values, so no loan row was dropped or imputed for nulls.",
+      "missing_macro": "Macro gaps are interpolated inside each country-series and the latest published year is carried forward."
+    }
+  },
+  "macro": {
+    "shape_wide_raw": [
+      27,
+      25
+    ],
+    "year_columns": [
+      "YR2001",
+      "YR2002",
+      "YR2003",
+      "YR2004",
+      "YR2005",
+      "YR2006",
+      "YR2007",
+      "YR2008",
+      "YR2009",
+      "YR2010",
+      "YR2011",
+      "YR2012",
+      "YR2013",
+      "YR2014",
+      "YR2015",
+      "YR2016",
+      "YR2017",
+      "YR2018",
+      "YR2019",
+      "YR2020",
+      "YR2021",
+      "YR2022",
+      "YR2023"
+    ],
+    "shape_long": [
+      621,
+      5
+    ],
+    "nulls_before_fill": {
+      "deposit_interest_rate": 10,
+      "exchange_rate": 0,
+      "fossil_fuel_energy": 27,
+      "inflation": 0,
+      "interest_rate_spread": 33,
+      "lending_interest_rate": 33,
+      "precipitation": 6,
+      "real_interest_rate": 33,
+      "unemployment": 0
+    },
+    "nulls_after_fill_country_year_rows": {
+      "deposit_interest_rate": 4,
+      "exchange_rate": 0,
+      "fossil_fuel_energy": 0,
+      "inflation": 0,
+      "interest_rate_spread": 28,
+      "lending_interest_rate": 28,
+      "precipitation": 0,
+      "real_interest_rate": 28,
+      "unemployment": 0
+    },
+    "countries": [
+      "Cote d'Ivoire",
+      "Ghana",
+      "Kenya"
+    ],
+    "join_keys": [
+      "country_id = Country",
+      "disbursement year = year"
+    ],
+    "dropped_from_model": {
+      "precipitation": "Constant 630mm for Kenya, so it cannot separate defaults.",
+      "fossil_fuel_energy": "Series ends in 2014, before this loan book.",
+      "interest_rate_spread": "Defined as lending rate minus deposit rate."
+    }
+  }
+}

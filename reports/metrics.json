@@ -1,0 +1,207 @@
+{
+  "chosen_model": "xgboost_tuned",
+  "selection_rule": "Highest stratified 3-fold ROC-AUC on loans disbursed before the holdout cut. Accuracy was not used.",
+  "threshold": 0.5582943558692932,
+  "threshold_rule": "Maximise F2 on a stratified 20% calibration slice of the development window, then refit on all development loans.",
+  "scale_pos_weight": 74.4153627311522,
+  "xgboost_baseline_cv_roc_auc": 0.997979975373989,
+  "xgboost_tuned_cv_roc_auc": 0.9981058084825719,
+  "xgboost_tuned_params": {
+    "clf__learning_rate": 0.05,
+    "clf__max_depth": 5,
+    "clf__min_child_weight": 10
+  },
+  "tuning_delta_roc_auc": 0.00012583310858294006,
+  "cross_validation": [
+    {
+      "roc_auc_mean": 0.9968239789788109,
+      "roc_auc_std": 8.493691039639984e-05,
+      "roc_auc_folds": [
+        0.996827910676854,
+        0.9967180428242477,
+        0.9969259834353308
+      ],
+      "model": "logistic_regression"
+    },
+    {
+      "roc_auc_mean": 0.9893748445770442,
+      "roc_auc_std": 0.0016521851048212346,
+      "roc_auc_folds": [
+        0.9913743036118235,
+        0.9873281212167552,
+        0.9894221089025539
+      ],
+      "model": "decision_tree"
+    },
+    {
+      "roc_auc_mean": 0.9968717419578587,
+      "roc_auc_std": 0.00012488463790959293,
+      "roc_auc_folds": [
+        0.9969604166005764,
+        0.9969596803522712,
+        0.9966951289207282
+      ],
+      "model": "random_forest"
+    },
+    {
+      "roc_auc_mean": 0.997979975373989,
+      "roc_auc_std": 0.00019699263637821401,
+      "roc_auc_folds": [
+        0.9980836666316897,
+        0.997704198415289,
+        0.9981520610749881
+      ],
+      "model": "xgboost"
+    },
+    {
+      "model": "xgboost_tuned",
+      "roc_auc_mean": 0.9981058084825719,
+      "roc_auc_std": null,
+      "roc_auc_folds": null
+    }
+  ],
+  "heldout_at_threshold_0_5": {
+    "logistic_regression": {
+      "accuracy": 0.9707054309327037,
+      "precision_default": 0.4838709677419355,
+      "recall_default": 0.5078125,
+      "f1_default": 0.49555273189326554,
+      "f2_default": 0.5028365136668386,
+      "roc_auc": 0.8387732492279263,
+      "average_precision": 0.47826912744444805,
+      "threshold": 0.5,
+      "flag_rate": 0.029737308146399057,
+      "defaults": 384,
+      "loans": 13552
+    },
+    "decision_tree": {
+      "accuracy": 0.9484208972845336,
+      "precision_default": 0.3364485981308411,
+      "recall_default": 0.84375,
+      "f1_default": 0.48106904231625836,
+      "f2_default": 0.6482593037214885,
+      "roc_auc": 0.9083732027136493,
+      "average_precision": 0.510576232379798,
+      "threshold": 0.5,
+      "flag_rate": 0.07105962219598583,
+      "defaults": 384,
+      "loans": 13552
+    },
+    "random_forest": {
+      "accuracy": 0.9555785123966942,
+      "precision_default": 0.37236533957845436,
+      "recall_default": 0.828125,
+      "f1_default": 0.5137318255250404,
+      "f2_default": 0.6652719665271967,
+      "roc_auc": 0.9549485890669298,
+      "average_precision": 0.4100197164472149,
+      "threshold": 0.5,
+      "flag_rate": 0.06301652892561983,
+      "defaults": 384,
+      "loans": 13552
+    },
+    "xgboost": {
+      "accuracy": 0.9686393152302243,
+      "precision_default": 0.4638447971781305,
+      "recall_default": 0.6848958333333334,
+      "f1_default": 0.5531019978969506,
+      "f2_default": 0.6252971944840704,
+      "roc_auc": 0.9532517672261037,
+      "average_precision": 0.5879741328700109,
+      "threshold": 0.5,
+      "flag_rate": 0.04183884297520661,
+      "defaults": 384,
+      "loans": 13552
+    },
+    "xgboost_tuned": {
+      "accuracy": 0.9634002361275088,
+      "precision_default": 0.42178770949720673,
+      "recall_default": 0.7864583333333334,
+      "f1_default": 0.5490909090909091,
+      "f2_default": 0.6705150976909414,
+      "roc_auc": 0.9598658126392264,
+      "average_precision": 0.5808605932883322,
+      "threshold": 0.5,
+      "flag_rate": 0.05283353010625738,
+      "defaults": 384,
+      "loans": 13552
+    }
+  },
+  "chosen_calibration": {
+    "accuracy": 0.9933044134288948,
+    "precision_default": 0.6715686274509803,
+    "recall_default": 0.9716312056737588,
+    "f1_default": 0.7942028985507247,
+    "f2_default": 0.8919270833333334,
+    "roc_auc": 0.9976153727793244,
+    "average_precision": 0.892126945143886,
+    "threshold": 0.5582943558692932,
+    "flag_rate": 0.01923802338740098,
+    "defaults": 141,
+    "loans": 10604
+  },
+  "chosen_heldout": {
+    "accuracy": 0.9638429752066116,
+    "precision_default": 0.42492917847025496,
+    "recall_default": 0.78125,
+    "f1_default": 0.5504587155963303,
+    "f2_default": 0.6690454950936664,
+    "roc_auc": 0.9598658126392264,
+    "average_precision": 0.5808605932883322,
+    "threshold": 0.5582943558692932,
+    "flag_rate": 0.05209563164108619,
+    "defaults": 384,
+    "loans": 13552
+  },
+  "strongest_engineered_numeric_feature": {
+    "feature": "repayment_ratio",
+    "point_biserial": 0.7181464091103349,
+    "p_value": 0.0
+  },
+  "top_permutation_features": [
+    {
+      "feature": "repayment_ratio",
+      "importance_mean": 0.08513002232142847,
+      "importance_std": 0.0036685234233132173
+    },
+    {
+      "feature": "interest_amount",
+      "importance_mean": 0.0457114025297618,
+      "importance_std": 0.0028353816959273363
+    },
+    {
+      "feature": "duration",
+      "importance_mean": 0.0028729538690475676,
+      "importance_std": 0.0003291712307381732
+    },
+    {
+      "feature": "prior_loan_count",
+      "importance_mean": 0.0020185081845236486,
+      "importance_std": 0.0004176060784660494
+    },
+    {
+      "feature": "loan_type",
+      "importance_mean": 0.0009266183035712972,
+      "importance_std": 0.0008952984811732984
+    },
+    {
+      "feature": "duration_bin",
+      "importance_mean": 0.0005730096726189182,
+      "importance_std": 0.0009367205804561825
+    },
+    {
+      "feature": "prior_avg_amount",
+      "importance_mean": 0.00041322544642857784,
+      "importance_std": 0.0004943083853527278
+    },
+    {
+      "feature": "New_versus_Repeat",
+      "importance_mean": 0.00029585193452372205,
+      "importance_std": 9.641532829435426e-05
+    }
+  ],
+  "class_balance": {
+    "loan_default_rate": 0.01632892187054034,
+    "always_repaid_accuracy": 0.9836710781294596
+  }
+}
